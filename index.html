@@ -109,8 +109,7 @@ footer p{font-size:15px}
 <p>The model only has to learn one skill: go from ring to X. Move the marks after each step and that one skill becomes a longer job, like sorting.</p></div>
 <figure><svg viewBox="0 0 640 480" role="img" aria-label="Overhead camera view with a green ring on the yellow ball and a red X on the pink bowl" style="display:block;width:100%;border-radius:6px"><image href="media/marks.jpg" width="640" height="480"/><g stroke-linecap="round"><path d="M508 311l54 54M562 311l-54 54" stroke="#111" stroke-width="17"/><path d="M508 311l54 54M562 311l-54 54" stroke="#f0202d" stroke-width="10"/></g></svg><figcaption>Pick the yellow ball, place it in the bowl. A real frame from the arm’s overhead camera, with the X added here to show the idea.</figcaption></figure></div>
 <ol class="steps"><li><b>Mark</b><span>Ring on the object, X on its destination.</span></li><li><b>Move</b><span>The transformer picks at the ring and places at the X.</span></li><li><b>Mark again</b><span>Ring on the next object, X on the next spot.</span></li><li><b>Sorted</b><span>Repeat until everything is where it belongs.</span></li></ol>
-<div class="two gap"><div class="stack"><h3>How well the ring works</h3><p>The arm went for the ringed object almost every time, even on things it had never seen. Grasping was the hard part. More varied positions, plus corrections recorded while it ran, fixed most of that. New positions still came close but often missed.</p>
-<div class="bars" id="b1"></div><p class="note">Successful pickups at 10 positions from training, for three versions of the model. These tests used the ring alone, with the bowl always in the same place. They’re my own counts from quick tests, so treat them as rough.</p></div>
+<div class="two gap"><div class="stack"><h3>Ring results</h3><p><strong>Data uploading soon.</strong></p></div>
 <figure><video data-v="ring-demo" width="640" height="480"></video><figcaption>Training data, not the model: I’m driving the arm by hand, and the ring was painted on afterwards. I recorded more than 500 of these runs and corrections.</figcaption></figure></div>
 <div class="two gap"><figure class="vid"><video data-v="medicine" width="720" height="1280" style="max-height:620px;object-fit:cover;object-position:50% 60%"></video></figure><div class="stack"><h3>On its own, with something new</h3><p>Nobody is steering here. The ring is on the white pill bottle, and the model picks it up and drops it in the bowl.</p><p>I had never trained it on a bottle. The demonstrations were balls and a plastic bag.</p></div></div></article>
 
@@ -160,7 +159,6 @@ footer p{font-size:15px}
 <script>{
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const bars=(id,a)=>$(id).innerHTML=a.map(([n,x,y])=>`<div><span>${n}</span><i style="--w:${x/y*100}%"></i><b>${x} of ${y}</b></div>`).join('');
-bars('b1',[['First version',5,10],['Trained longer',6,10],['3× the data',9,10]]);
 $('b3').innerHTML=[['Without spring',.36],['With spring',1.11]].map(([n,a])=>`<div><span>${n}</span><i style="--w:${a/1.11*100}%"></i><b>${a} kg</b></div>`).join('');
 // videos play only while on screen
 const vo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.35});
