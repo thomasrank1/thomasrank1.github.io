@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Tom Rank robotics</title>
+<meta name="description" content="Tom Rank, mechanical engineering at Brown University: a six-wheeled rover, robot arms and satellite hardware.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1416);--ink:light-dark(#1b1517,#fbeef0);--soft:light-dark(#5f5054,#c9b3b8);--pink:light-dark(#ffb3c4,#5a2435);--mat:light-dark(#dfe3e0,#2c2829);--line:light-dark(#d8ced0,#4a3b3f);--blue:light-dark(#2a33b8,#a9b0ff);--ring:#1fe04b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,4.7vw,58px)}h2{font-size:clamp(32px,4.2vw,50px)}h3{font-size:clamp(23px,2.4vw,30px)}
+h2.big{font-size:clamp(52px,8.4vw,116px);line-height:.95}h3.mid{font-size:clamp(27px,3.1vw,40px)}
+p{margin:0;max-width:64ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(40px,6vw,88px) max(18px,calc((100vw - 1240px)/2),4vw)}
+.pink{background:var(--pink)}.mat{background:var(--mat)}.mat+.mat{padding-top:0}p,figcaption,li{text-wrap:pretty}
+.stack>*+*{margin-top:16px}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;font-weight:600}
+nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}nav a:first-child{margin-right:auto;font:800 21px Gabarito,sans-serif}
+.hero{--pad:max(18px,(100vw - 1240px)/2,4vw);--u:calc((100vw - 2*var(--pad))/90);--cap:124px;--hill:light-dark(#ff93ab,#7d3049);padding-top:14px;padding-bottom:0;position:relative;overflow:hidden}
+.hero img{background:none;border-radius:0;position:relative}.hero figcaption{color:var(--ink);line-height:1.4;margin:0;text-wrap:balance}.hero figcaption b{display:block;font:800 19px/1.25 Gabarito,sans-serif}
+.hero nav{position:relative;z-index:3}
+.scene{position:relative;height:calc(var(--u)*36 + var(--cap))}.scene>*{position:absolute}
+.scene .say{left:0;top:calc(var(--u)*1.6);z-index:2}.scene h1{font-size:calc(var(--u)*4.25);line-height:1;max-width:none}.scene .say p{white-space:nowrap;font-size:clamp(15px,var(--u)*1.32,18px);line-height:1.4;margin-top:calc(var(--u)*1.2)}
+.ground{left:-30vw;right:-30vw;bottom:calc(var(--u)*-40);height:calc(var(--u)*47 + var(--cap));border-radius:50%;background:var(--hill)}
+/* rover, SO-101 and hands stand on one line; their captions share the row below */
+.rov,.so1,.hands{bottom:var(--cap)}.rov figcaption,.so1 figcaption,.hands figcaption{position:absolute;top:calc(100% + var(--u)*1)}
+.rov::before,.so1::before,.hands::before{content:"";position:absolute;left:0;right:0;bottom:-3%;height:18%;border-radius:50%;background:radial-gradient(closest-side,#0006,#0000)}
+.sat{left:calc(var(--u)*48);top:calc(var(--u)*2);width:calc(var(--u)*18.5)}.sat img{transform:rotate(-8deg);animation:float 8s ease-in-out infinite alternate}.sat figcaption{position:absolute;left:calc(100% + var(--u)*1.5);top:0;width:calc(var(--u)*17)}
+.rov{left:calc(var(--u)*31);width:calc(var(--u)*38)}.rov::before{right:12%}.rov figcaption{left:0;width:calc(var(--u)*34)}
+.so1{left:calc(var(--u)*76);width:calc(var(--u)*11.5)}.so1 figcaption{left:0;width:calc(var(--u)*14.5)}
+.hands{left:0;width:calc(var(--u)*17.5)}.hands::before{left:18%;right:4%}.hands figcaption{left:0;width:calc(var(--u)*17)}
+@keyframes float{from{transform:rotate(-8deg)}to{transform:translateY(-10px) rotate(-6.5deg)}}
+@media(prefers-reduced-motion:reduce){.sat img{animation:none}}
+@media(max-width:1270px){.hero{--cap:140px}.so1{left:calc(var(--u)*73.5)}.so1 figcaption{width:calc(var(--u)*17)}.hero figcaption{font-size:14px}.hero figcaption b{font-size:16.5px}}
+@media(max-width:960px){.hero figcaption{font-size:15px}.hero figcaption b{font-size:19px}.scene{height:auto;display:grid;gap:30px;padding:18px 0 0}.scene>:not(.ground){position:relative;inset:auto}.scene .say,.scene figure{width:auto}.scene h1{font-size:clamp(32px,10.3vw,72px)}.scene .say p{margin-top:14px;white-space:normal;font-size:18px}.scene figcaption{position:static;width:auto;max-width:44ch;margin-top:14px}.scene figure::before{display:none}.sat img{width:92%;margin:26px auto 24px}.so1 img{width:min(58%,300px);margin:0 auto}.hands img{width:min(84%,440px);margin:0 auto}.scene>:last-child{padding-bottom:36px}.ground{bottom:-120px;height:calc(800px + 110vw);border-radius:50%/22%}}
+@media(min-width:601px) and (max-width:960px){.scene figure{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:center}.scene figcaption{margin:0}.so1 img{width:220px}.ground{height:1150px}}
+.sheet{background:#fff;border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 16px/1.2 Figtree,sans-serif;min-height:44px;padding:9px 16px;border:2px solid var(--ink);border-radius:24px;background:transparent;color:var(--ink);cursor:pointer;text-align:left}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.note{font-size:15px;color:var(--soft)}.pink .note,.pink .road span{color:var(--ink)}.pink .road li:not(.done){border-color:light-dark(#0003,#fff4)}
+img,video{display:block;width:100%;height:auto;border-radius:6px;background:#0002}
+figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px;max-width:64ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:center}
+.top2{align-items:start}
+.story{align-items:stretch;margin-top:28px}.story figure{display:grid;grid-template-rows:1fr auto}.story figure div{position:relative;min-height:200px}.story img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 48%}
+@media(max-width:820px){.story figure div{aspect-ratio:2;min-height:0}}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}.trio figure{display:grid;grid-template-rows:auto 4.6em}
+@media(max-width:600px){.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.trio figure{grid-template-rows:auto}.trio{align-items:start}.share{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:center}}
+.clip{width:100%;max-width:500px;justify-self:end}.clip:first-child{justify-self:start}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center}
+.gap{margin-top:clamp(32px,4.5vw,60px)}
+ol.road{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.road li{border-top:6px solid var(--line);padding:22px 20px 0 0;position:relative}
+.road li.done{border-color:var(--ink)}
+.road li.now::before{content:"";position:absolute;top:-17px;left:0;width:28px;height:28px;border-radius:50%;border:6px solid var(--ring);background:var(--bg);box-shadow:0 0 0 2px #111}
+.road b{display:block;font:800 20px/1.2 Gabarito,sans-serif}.road span{color:var(--soft);font-size:16px}
+.steps{list-style:none;padding:0;margin:clamp(28px,4vw,48px) 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px 28px}.steps li{border-top:3px solid var(--ink);padding-top:12px}.steps b{display:block;font:800 21px/1.2 Gabarito,sans-serif;margin-bottom:4px}
+.try{border-top:2px solid var(--ink);padding-top:clamp(24px,3vw,40px);margin-top:clamp(44px,6vw,80px)}
+.bars{display:grid;gap:9px;margin-top:20px}
+.bars div{display:grid;grid-template-columns:minmax(96px,9.5em) minmax(0,1fr) 5.2em;gap:12px;align-items:center}
+.bars i{height:24px;background:var(--line);border-radius:3px;overflow:hidden}.bars i::before{content:"";display:block;height:100%;width:var(--w);background:var(--blue)}
+.bars b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.soon{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px 32px}.soon li{border-top:3px solid var(--ink);padding-top:14px}.soon b{display:block;font:800 21px/1.2 Gabarito,sans-serif;margin-bottom:6px}
+.scale{display:flex;gap:12px;align-items:center;margin-top:18px;font-weight:600}.scale i{height:14px;width:min(320px,50vw);border-radius:3px;background:linear-gradient(90deg,#2733b5,#3f9fe0,#5fd6a0,#f6e04c,#f08a24,#d5202b)}
+.pend{background:var(--pink);border-radius:6px;padding:clamp(24px,4vw,48px)}
+footer p{font-size:15px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.road{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}.vid{max-width:420px}}
+@media(max-width:600px){nav{column-gap:14px;font-size:16px}}
+.cmp{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.cmp th,.cmp td{padding:9px 0;border-bottom:1px solid var(--line);text-align:left}.cmp td,.cmp thead th+th{text-align:right;white-space:nowrap;padding-left:14px}.cmp tbody th{font-weight:400}
+.wip{background:var(--ink);color:var(--pink);text-align:center;font-size:15px;font-weight:600;padding:8px 18px;margin:0;max-width:none}.reach{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:600}.reach a{padding:10px 0;color:inherit}</style></head><body>
+
+<p class="wip">This site is a work in progress. I’m still adding videos and results.</p>
+<header class="band pink hero">
+<nav><a href="#top" id="top">Tom Rank</a><a href="#robotics">Robotics</a><a href="#arm">Arm</a><a href="#next">Next steps</a><a href="#satellite">Satellite</a><a href="#contact">Contact</a></nav>
+<div class="scene">
+<i class="ground"></i>
+<div class="say"><h1>I build robots,<br>and hardware that<br>goes to space</h1><p>I study mechanical engineering at Brown, class of 2029.<br>I’m robotics lead at Brown Space Engineering.</p></div>
+<figure class="sat"><img src="media/cut-satellite.webp" width="1144" height="389" alt="Finished satellite about the size of a shoebox, covered in dark blue solar cells"><figcaption><b>PVDx satellite</b>I helped build it. Launch is planned for spring 2027.</figcaption></figure>
+<figure class="rov"><img src="media/cad-rover-belt.webp" width="2000" height="1483" alt="Onshape model of the six-wheeled rover, with a lidar on a mast at one end and an orange and grey belt-driven arm at the other"><figcaption><b>Autonomous Rover and Arm</b>The rover is built and drives remotely. But that was the easy part. Next up: making it autonomous, and building and integrating my custom robotic arm design.</figcaption></figure>
+<figure class="so1"><img src="media/cut-so101.webp" width="800" height="1192" alt="Small black 3D-printed robot arm with a camera on its wrist, reaching toward a blue ball"><figcaption><b>SO-101 Robotic Arm</b>Built and trained with various methods to learn the ins and outs of robotic manipulation.</figcaption></figure>
+<figure class="hands"><img src="media/cut-magnetorquers.webp" width="1144" height="998" alt="Blue-gloved hands assembling a metal frame that holds copper wire coils"><figcaption><b>Magnetorquers</b>Me building the coils that turn the satellite.</figcaption></figure>
+</div>
+</header>
+
+<main>
+<section class="band" id="robotics"><h2 class="big">Robotics</h2>
+<div class="two" style="margin-top:clamp(20px,2.6vw,36px)"><div class="stack"><h2>Current status</h2>
+<p><strong>The rover drives. Now it has to drive itself.</strong></p>
+<p>I steer it with an Xbox controller, through a Raspberry Pi 5 running ROS 2. If I let go of the button, or the signal drops out for a fifth of a second, the motors stop.</p>
+<p>It also tracks how far it has gone, using encoders that measure how far each wheel turns. That’s the first step towards autonomy. On flat ground, my first 2&nbsp;meter test was off by about 7&nbsp;cm. After calibrating for about 2&nbsp;mm of tire squash, it’s off by about 2&nbsp;cm.</p></div>
+<div class="trio"><figure><video data-v="rover-gravel" width="720" height="900"></video><figcaption>Going over a mound of loose stones, capped at 25% power.</figcaption></figure><figure><video data-v="rover-turn" width="720" height="900"></video><figcaption>Zero-radius turn, capped at 15% power.</figcaption></figure><figure class="share"><svg viewBox="-270 -290 540 610" role="img" aria-label="Rover seen from above: four corner wheels angled around one circle, with the share of power each wheel gets" style="display:block;width:100%;font:600 38px Figtree,sans-serif" fill="var(--ink)"><path d="M0 0L106 -164" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 6"/><rect x="-24" y="-56" width="48" height="112" rx="11" transform="translate(106 -164) rotate(-57.1)" fill="var(--ink)"/><text x="139" y="-226" text-anchor="middle">91%</text><path d="M0 0L-106 -164" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 6"/><rect x="-24" y="-56" width="48" height="112" rx="11" transform="translate(-106 -164) rotate(57.1)" fill="var(--ink)"/><text x="-139" y="-226" text-anchor="middle">91%</text><path d="M0 0L152 0" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 6"/><rect x="-24" y="-56" width="48" height="112" rx="11" transform="translate(152 0) rotate(0.0)" fill="var(--ink)"/><text x="226" y="7" text-anchor="middle">71%</text><path d="M0 0L-152 0" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 6"/><rect x="-24" y="-56" width="48" height="112" rx="11" transform="translate(-152 0) rotate(0.0)" fill="var(--ink)"/><text x="-226" y="7" text-anchor="middle">71%</text><path d="M0 0L106 186" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 6"/><rect x="-24" y="-56" width="48" height="112" rx="11" transform="translate(106 186) rotate(60.3)" fill="var(--ink)"/><text x="136" y="262" text-anchor="middle">100%</text><path d="M0 0L-106 186" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 6"/><rect x="-24" y="-56" width="48" height="112" rx="11" transform="translate(-106 186) rotate(-60.3)" fill="var(--ink)"/><text x="-136" y="262" text-anchor="middle">100%</text><g fill="none" stroke="var(--blue)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M-46 28A54 54 0 1 1 46 28"/><path d="M66 20L46 28L40 7"/></g><circle r="8" fill="var(--blue)"/></svg><figcaption>Power to each wheel in that turn, compared with the hardest-driven pair.</figcaption></figure></div></div>
+</section>
+
+<section class="band mat" id="arm">
+<h2>But let’s go back to the beginning</h2>
+<div class="two story"><figure><div><img src="media/board-stack.jpg" width="1500" height="1050" loading="lazy" alt="The rover’s stacked green control boards seen edge-on inside the frame, with red motor controllers, a ribbon cable and bundles of wires"></div><figcaption>The compute board, after 100+ parts, 500+ solder joints and one catastrophic reflow station failure in my room.</figcaption></figure>
+<div class="stack"><p>It was early November 2026. The satellite’s hardware was built and integrated, so my structures subgroup’s job was done, and I restarted the robotics subgroup as its new lead.</p>
+<p>We had started building a JPL Open Source Rover the year before, as a platform for future projects and competitions like NASA Lunabotics. Then the satellite needed all hands on deck to make its handoff deadline to NASA, so the rover was put on hold. I picked it back up and finished the build in my dorm room.</p>
+<p>I decided our first goal would be an autonomous rover that can interact with its environment through a robotic arm. That meant learning the ins and outs of robotic manipulation first.</p></div></div>
+
+<article class="try" id="ring"><h3 class="mid" style="margin-bottom:12px">Teaching an arm where to pick and where to place</h3><p style="margin-bottom:clamp(24px,3vw,40px)">I started with an SO-101, a 3D-printed arm with six hobby servos and two cameras.</p><div class="two"><div class="stack"><h3>My approach: a green ring and a red X</h3>
+<p>I use ACT, a transformer that learns movements from demonstrations. It’s good at motion but takes no instructions, so with two identical balls it can’t know which one I mean.</p>
+<p>So I draw the instruction on the camera image. <strong>A green ring shows the transformer where to pick. A red X shows it where to place.</strong></p>
+<p>The model only has to learn one skill: go from ring to X. Move the marks after each step and that one skill becomes a longer job, like sorting.</p></div>
+<figure><svg viewBox="0 0 640 480" role="img" aria-label="Overhead camera view with a green ring on the yellow ball and a red X on the pink bowl" style="display:block;width:100%;border-radius:6px"><image href="media/marks.jpg" width="640" height="480"/><g stroke-linecap="round"><path d="M508 311l54 54M562 311l-54 54" stroke="#111" stroke-width="17"/><path d="M508 311l54 54M562 311l-54 54" stroke="#f0202d" stroke-width="10"/></g></svg><figcaption>Pick the yellow ball, place it in the bowl. A real frame from the arm’s overhead camera, with the X added here to show the idea.</figcaption></figure></div>
+<ol class="steps"><li><b>Mark</b><span>Ring on the object, X on its destination.</span></li><li><b>Move</b><span>The transformer picks at the ring and places at the X.</span></li><li><b>Mark again</b><span>Ring on the next object, X on the next spot.</span></li><li><b>Sorted</b><span>Repeat until everything is where it belongs.</span></li></ol>
+<div class="two gap"><div class="stack"><h3>How well the ring works</h3><p>The arm went for the ringed object almost every time, even on things it had never seen. Grasping was the hard part. More varied positions, plus corrections recorded while it ran, fixed most of that. New positions still came close but often missed.</p>
+<div class="bars" id="b1"></div><p class="note">Successful pickups at 10 positions from training, for three versions of the model. These tests used the ring alone, with the bowl always in the same place. They’re my own counts from quick tests, so treat them as rough.</p></div>
+<figure><video data-v="ring-demo" width="640" height="480"></video><figcaption>Training data, not the model: I’m driving the arm by hand, and the ring was painted on afterwards. I recorded more than 500 of these runs and corrections.</figcaption></figure></div>
+<div class="two gap"><figure class="vid"><video data-v="medicine" width="720" height="1280" style="max-height:620px;object-fit:cover;object-position:50% 60%"></video></figure><div class="stack"><h3>On its own, with something new</h3><p>Nobody is steering here. The ring is on the white pill bottle, and the model picks it up and drops it in the bowl.</p><p>I had never trained it on a bottle. The demonstrations were balls and a plastic bag.</p></div></div></article>
+
+<article class="try" id="vla"><div class="pend stack"><h3>VLA: one model for the words and the motion</h3><p>SmolVLA running locally against Pi0.5 running remotely on a GPU.</p><p><strong>Results posted soon.</strong></p></div></article>
+
+</section>
+
+<section class="band mat" id="sim"><div class="stack"><h3 class="mid">A simulated arm to practice on</h3><p><strong>Learning in progress, results posted soon.</strong></p></div>
+<div class="two top2 gap"><figure><video data-v="twin" width="1280" height="720"></video><figcaption>The real arm on the left, driven by hand. The copy gets the same motor commands and stays within 0.3° on average. Replaying 70 recordings this way, it got the ball into the bowl in 56.</figcaption></figure>
+<figure><video data-v="crowd" width="1280" height="720"></video><figcaption>One hundred simulated arms learning to lift a cube, from 0 to 99 holding it after under nine minutes of training.</figcaption></figure></div></section>
+
+<section class="band pink" id="next"><div class="stack"><h3 class="mid">Next: self-driving, then an arm</h3><p>The rover learns to drive itself in stages. The arm goes on alongside, first a small one I already have, then one I’m designing.</p></div>
+<ol class="road"><li class="done"><b>Drive by controller</b><span>Working outside: it drives, steers and turns on the spot.</span></li><li class="done"><b>Know how far it went</b><span>The wheel encoders track distance to about 2 cm over 2 m on flat ground.</span></li><li class="now"><b>See the ground</b><span>Add a 3D lidar, build a map and find the rover’s place in it.</span></li><li><b>Plan and go</b><span>Run the route planner I’m testing in simulation on the real rover.</span></li></ol>
+</section>
+<section class="band"><div class="two"><div class="stack"><h3 class="mid">First, the SO-101 goes on the back</h3>
+<p>Mounted low on the back, the small arm can reach the ground to pick up litter, then turn and drop it on top of the rover.</p>
+<p>The bracket is one bent aluminium sheet that uses screw holes the rover should already have. In the stress analysis, holding the arm and 0.5 kg gives a peak of 19 MPa. Even a 2 g bump, which doubles that, is only a fifth of what would leave it bent.</p>
+<p class="note">Designed, not cut yet. I’m measuring the real rover first.</p></div>
+<figure class="clip"><img class="sheet" src="media/cad-so101-mount.jpg" width="1000" height="1055" loading="lazy" alt="Onshape model of the blue SO-101 arm on an orange bent bracket, reaching down"></figure></div>
+
+<div class="try two"><figure class="clip"><img class="sheet" src="media/cad-belt-arm.jpg" width="1000" height="970" loading="lazy" alt="Onshape model of the belt-drive arm: orange bracket and shoulder, grey links, large black pulleys and a two-finger gripper"></figure>
+<div class="stack"><h3 class="mid">Then, my own belt-drive arm</h3>
+<p>I’m designing this one from scratch. It keeps the SO-101’s joint layout at 1.2 times the size, so I can move the small arm by hand and have the big one copy it.</p>
+<p>The heavy motors sit near the shoulder, and 3:1 belts carry their torque to the shoulder and elbow. The plates are laser cut or bent, so I don’t need a machine shop.</p>
+<p>A spring cancels most of the arm’s own weight, which triples what it can hold:</p>
+<div class="bars" id="b3"></div><p class="note">Calculated load it can hold all day at full stretch, 479 mm out.</p></div></div>
+
+<figure class="gap"><img class="sheet" src="media/cad-belt-explode.jpg" width="1600" height="920" loading="lazy" alt="Exploded view of the belt-drive arm showing the bracket, base motor, shoulder, links, belts, wrist and gripper"><figcaption>From left to right: the bracket and base motor, the shoulder with its spring, the upper arm, the forearm, the wrist and the gripper.</figcaption></figure>
+
+<h3 class="gap">Will it hold? Finite element analysis</h3>
+<div class="two top2" style="margin-top:20px"><figure><img class="sheet" src="media/stress-belt-yoke.jpg" width="1000" height="645" loading="lazy" alt="Shoulder yoke, mostly blue, with one orange spot at the bend below the motor"><figcaption><b>Shoulder yoke.</b> The hot spot is where the bend ends, below the motor.</figcaption></figure>
+<figure><img class="sheet" src="media/stress-belt-upper.jpg" width="1000" height="645" loading="lazy" alt="Upper arm plates and pulley, blue nearly everywhere"><figcaption><b>Upper arm.</b> Two thin plates held apart resist twisting better than one thick one.</figcaption></figure></div>
+<div class="scale"><span>0</span><i></i><span>60 MPa, holding 1.5 kg straight out</span></div>
+<div class="two top2" style="margin-top:28px"><table class="cmp"><thead><tr><th>Peak stress, MPa</th><th>1.5 kg</th><th>2 g bump</th><th>Bends at</th></tr></thead><tbody><tr><th>Shoulder yoke</th><td>58</td><td>115</td><td>193</td></tr><tr><th>Upper arm</th><td>41</td><td>81</td><td>276</td></tr><tr><th>Wrist yoke</th><td>18</td><td>37</td><td>193</td></tr><tr><th>Forearm</th><td>16</td><td>31</td><td>276</td></tr><tr><th>Mounting bracket</th><td>13</td><td>26</td><td>193</td></tr></tbody></table>
+<div class="stack"><p>The metal has room to spare. The tightest parts are the belts and one shoulder bearing, which reach about 90% of their limits in a 2 g bump at 1.5 kg. So the rule is to pull the arm in before driving with a heavy load.</p>
+<p>It also bends the rover: with 1 kg held out, the stock suspension bar would stay bent, so that gets a thicker one.</p>
+<p class="note">Steady loads, with bolted joints treated as solid. The yoke’s peak still rose 15% on the finest mesh, so its real margin is thinner than the table suggests. Nothing is built yet.</p></div></div></section>
+
+<section class="band pink" id="satellite"><div class="two"><div class="stack"><h2 class="big" style="margin-bottom:28px">Satellite</h2>
+<p>I helped build PVDx at Brown Space Engineering.</p>
+<p>Due to export control (ITAR and EAR), I’m still verifying what I’m able to post about it. More to come once that’s cleared.</p></div>
+<figure><img src="media/clean-room.jpg" width="1060" height="1400" loading="lazy" style="max-height:600px;object-fit:cover;object-position:50% 70%" alt="Two people in white clean room suits, masks and blue gloves, seen through a clear plastic wall"></figure></div></section>
+
+</main>
+<footer class="band stack" id="contact" style="padding-block:clamp(40px,5vw,72px) 32px"><h2>Contact</h2><p><strong>Tom Rank</strong>, Brown University, mechanical engineering, class of 2029</p><p class="reach"><a href="mailto:thomas_rank@brown.edu">thomas_rank@brown.edu</a><a href="https://www.linkedin.com/in/thomas-rank-82880643b" target="_blank" rel="noopener">LinkedIn</a></p></footer>
+
+<script>{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const bars=(id,a)=>$(id).innerHTML=a.map(([n,x,y])=>`<div><span>${n}</span><i style="--w:${x/y*100}%"></i><b>${x} of ${y}</b></div>`).join('');
+bars('b1',[['First version',5,10],['Trained longer',6,10],['3× the data',9,10]]);
+$('b3').innerHTML=[['Without spring',.36],['With spring',1.11]].map(([n,a])=>`<div><span>${n}</span><i style="--w:${a/1.11*100}%"></i><b>${a} kg</b></div>`).join('');
+// videos play only while on screen
+const vo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.35});
+document.querySelectorAll('video').forEach(v=>{const n=v.dataset.v;v.poster=`media/${n}.jpg`;v.src=`media/${n}.mp4`;v.muted=v.loop=v.playsInline=v.controls=true;v.preload='none';if(!still)vo.observe(v)});
+}</script></body></html>
