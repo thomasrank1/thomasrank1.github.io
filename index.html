@@ -48,7 +48,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offse
 img,video{display:block;width:100%;height:auto;border-radius:6px;background:#0002}
 figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px;max-width:64ch}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:center}
-.top2{align-items:start}@media(min-width:821px){.take{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+.top2{align-items:start}@media(min-width:821px){.take{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.even{grid-template-columns:minmax(0,1.337fr) minmax(0,1.778fr)}}
 .story{align-items:stretch;margin-top:28px}.story figure{display:grid;grid-template-rows:1fr auto}.story figure div{position:relative;min-height:200px}.story img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 48%}
 @media(max-width:820px){.story figure div{aspect-ratio:2;min-height:0}}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}.trio figure{display:grid;grid-template-rows:auto 4.6em}
@@ -105,21 +105,17 @@ footer p{font-size:15px}
 <p>We had started building a JPL Open Source Rover the year before, as a platform for future projects and competitions like NASA Lunabotics. Then the satellite needed all hands on deck to make its handoff deadline to NASA, so the rover was put on hold. I picked it back up and finished the build in my dorm room.</p>
 <p>I decided our first goal would be an autonomous rover that can interact with its environment through a robotic arm. That meant learning the ins and outs of robotic manipulation first.</p></div></div>
 
-<article class="try" id="ring"><h3 class="mid" style="margin-bottom:12px">Teaching an arm where to pick and where to place</h3><p style="margin-bottom:clamp(24px,3vw,40px)">I started with an SO-101, a 3D-printed arm with six hobby servos and two cameras.</p><div class="two"><div class="stack"><h3>My approach: a green ring and a cyan X</h3>
-<p>I use ACT, a transformer that learns movements from demonstrations. It’s good at motion but takes no instructions, so with two identical balls it can’t know which one I mean.</p>
-<p>So I draw the instruction on the camera image. <strong>A green ring shows the transformer where to pick. A cyan X shows it where to place.</strong></p>
-<p>The model only has to learn one skill: go from ring to X. Move the marks after each step and that one skill becomes a longer job, like sorting.</p></div>
+<article class="try" id="ring"><h3 class="mid" style="margin-bottom:clamp(24px,3vw,40px)">Teaching an arm where to pick and where to place</h3>
+<div class="two take"><figure><video data-v="sort-outside" width="1280" height="720"></video><figcaption>One take, no cuts, real speed.</figcaption></figure>
+<div class="stack"><p>I type what I want:</p><h3>“Smallest to biggest, left to right.”</h3><p>The arm does the rest and checks its own work. All three moves worked on the first try, and the whole job took under three minutes.</p><p>It’s an SO-101, a 3D-printed arm with six hobby servos and two cameras.</p></div></div>
+<div class="two gap"><div class="stack"><h3>My approach: a green ring and a cyan X</h3>
+<p>The arm’s movements come from ACT, a transformer that learns from demonstrations. It’s good at motion but takes no instructions, so with two identical balls it can’t know which one I mean.</p>
+<p>So I draw the instruction on the camera image. <strong>A green ring shows the transformer where to pick. A cyan X shows it where to place.</strong> It only has to learn one skill, and moving the marks turns that skill into a longer job.</p>
+<p>I trained it on about 480 demonstrations I gave by hand and 30 corrections.</p></div>
 <figure><svg viewBox="0 0 640 480" role="img" aria-label="Overhead camera view with a green ring on the yellow ball and a cyan X on the pink bowl" style="display:block;width:100%;border-radius:6px"><image href="media/marks.jpg" width="640" height="480"/><g stroke-linecap="round"><path d="M508 311l54 54M562 311l-54 54" stroke="#111" stroke-width="17"/><path d="M508 311l54 54M562 311l-54 54" stroke="#00e5ff" stroke-width="10"/></g></svg><figcaption>Pick the yellow ball, place it in the bowl. A real frame from the arm’s overhead camera, with the X added here to show the idea.</figcaption></figure></div>
-<ol class="steps"><li><b>Mark</b><span>Ring on the object, X on its destination.</span></li><li><b>Move</b><span>The transformer picks at the ring and places at the X.</span></li><li><b>Check</b><span>A new photo shows if it landed on the X. If it missed, it gets another try.</span></li><li><b>Mark again</b><span>Ring on the next object, X on the next spot.</span></li><li><b>Repeat</b><span>Keep going until everything is where it belongs.</span></li></ol>
-<div class="two gap"><div class="stack"><h3>From one sentence to a sorted row</h3>
-<p>I type what I want: <strong>“Smallest to biggest, left to right.”</strong></p>
-<p>A vision-language model running on my laptop names each object and works out what I’m asking for. It isn’t asked to guess sizes. Those are measured from the overhead camera.</p>
-<p>From there it’s one move at a time, with the ring on an object and the X on its spot in the row.</p>
-<p>The arm’s movements come from ACT, trained on about 480 demonstrations I gave by hand and 30 corrections.</p></div>
-<figure><img src="media/sort-plan.jpg" width="1278" height="956" loading="lazy" alt="Overhead view of a toy tiger, a ball, a battery and a rock, each boxed and named, with lines to three cyan X marks along one row"><figcaption>The plan, drawn on the overhead camera’s view. The battery is already in the right place, so it stays.</figcaption></figure></div>
-<div class="two top2 gap take"><figure><video data-v="sort-outside" width="1280" height="720"></video><figcaption>One take, no cuts, real speed.</figcaption></figure>
-<div class="stack"><h3>It checks its own work</h3><p>This is one long job, not three separate clips. After every move it measures where the object landed before it starts the next one.</p><p>All three moves worked on the first try, each within about 3&nbsp;cm of its X. From typed sentence to sorted row took under three minutes.</p>
-<figure><video data-v="sort-robot" width="1280" height="720"></video><figcaption>The same run from the robot’s overhead and wrist cameras, at 2× speed.</figcaption></figure></div></div>
+<ol class="steps"><li><b>Plan</b><span>A vision-language model on my laptop names each object and decides where it goes. Sizes are measured from the overhead camera.</span></li><li><b>Mark</b><span>Ring on the object, X on its destination.</span></li><li><b>Move</b><span>The transformer picks at the ring and places at the X.</span></li><li><b>Check</b><span>A new photo shows if it landed on the X. If it missed, it gets another try.</span></li><li><b>Repeat</b><span>Mark the next object, until everything is where it belongs.</span></li></ol>
+<div class="two top2 gap even"><figure><img src="media/sort-plan.jpg" width="1278" height="956" loading="lazy" alt="Overhead view of a toy tiger, a ball, a battery and a rock, each boxed and named, with lines to three cyan X marks along one row"><figcaption>The plan, drawn on the overhead camera’s view. The battery is already in the right place, so it stays.</figcaption></figure>
+<figure><video data-v="sort-robot" width="1280" height="720"></video><figcaption>The same run from the robot’s overhead and wrist cameras, at 2× speed.</figcaption></figure></div>
 </article>
 
 <article class="try" id="vla"><div class="pend stack"><h3>VLA: one model for the words and the motion</h3><p>SmolVLA running locally against Pi0.5 running remotely on a GPU.</p><p><strong>Results posted soon.</strong></p></div></article>
