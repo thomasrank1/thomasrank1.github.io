@@ -60,7 +60,7 @@ ol.road{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-col
 .road li.done{border-color:var(--ink)}
 .road li.now::before{content:"";position:absolute;top:-17px;left:0;width:28px;height:28px;border-radius:50%;border:6px solid var(--ring);background:var(--bg);box-shadow:0 0 0 2px #111}
 .road b{display:block;font:800 20px/1.2 Gabarito,sans-serif}.road span{color:var(--soft);font-size:16px}
-.steps{list-style:none;padding:0;margin:clamp(28px,4vw,48px) 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px 28px}.steps li{border-top:3px solid var(--ink);padding-top:12px}.steps b{display:block;font:800 21px/1.2 Gabarito,sans-serif;margin-bottom:4px}
+.steps{list-style:none;padding:0;margin:clamp(28px,4vw,48px) 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px 28px}@media(min-width:900px){.steps{grid-template-columns:repeat(5,minmax(0,1fr))}}.steps li{border-top:3px solid var(--ink);padding-top:12px}.steps b{display:block;font:800 21px/1.2 Gabarito,sans-serif;margin-bottom:4px}
 .try{border-top:2px solid var(--ink);padding-top:clamp(24px,3vw,40px);margin-top:clamp(44px,6vw,80px)}
 .bars{display:grid;gap:9px;margin-top:20px}
 .bars div{display:grid;grid-template-columns:minmax(96px,9.5em) minmax(0,1fr) 5.2em;gap:12px;align-items:center}
@@ -110,7 +110,7 @@ footer p{font-size:15px}
 <p>So I draw the instruction on the camera image. <strong>A green ring shows the transformer where to pick. A cyan X shows it where to place.</strong></p>
 <p>The model only has to learn one skill: go from ring to X. Move the marks after each step and that one skill becomes a longer job, like sorting.</p></div>
 <figure><svg viewBox="0 0 640 480" role="img" aria-label="Overhead camera view with a green ring on the yellow ball and a cyan X on the pink bowl" style="display:block;width:100%;border-radius:6px"><image href="media/marks.jpg" width="640" height="480"/><g stroke-linecap="round"><path d="M508 311l54 54M562 311l-54 54" stroke="#111" stroke-width="17"/><path d="M508 311l54 54M562 311l-54 54" stroke="#00e5ff" stroke-width="10"/></g></svg><figcaption>Pick the yellow ball, place it in the bowl. A real frame from the arm’s overhead camera, with the X added here to show the idea.</figcaption></figure></div>
-<ol class="steps"><li><b>Mark</b><span>Ring on the object, X on its destination.</span></li><li><b>Move</b><span>The transformer picks at the ring and places at the X.</span></li><li><b>Mark again</b><span>Ring on the next object, X on the next spot.</span></li><li><b>Sorted</b><span>Repeat until everything is where it belongs.</span></li></ol>
+<ol class="steps"><li><b>Mark</b><span>Ring on the object, X on its destination.</span></li><li><b>Move</b><span>The transformer picks at the ring and places at the X.</span></li><li><b>Check</b><span>A new photo shows if it landed on the X. If it missed, it gets another try.</span></li><li><b>Mark again</b><span>Ring on the next object, X on the next spot.</span></li><li><b>Sorted</b><span>Repeat until everything is where it belongs.</span></li></ol>
 <div class="two gap"><div class="stack"><h3>From one sentence to a sorted row</h3>
 <p>I type what I want: <strong>“Smallest to biggest, left to right.”</strong></p>
 <p>A vision-language model running on my laptop names each object and works out what I’m asking for. It isn’t asked to guess sizes. Those are measured from the overhead camera.</p>
