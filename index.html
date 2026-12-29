@@ -46,7 +46,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offse
 img,video{display:block;width:100%;height:auto;border-radius:6px;background:#0002}
 figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px;max-width:64ch}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:center}
-.top2{align-items:start}
+.top2{align-items:start}@media(min-width:821px){.take{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
 .story{align-items:stretch;margin-top:28px}.story figure{display:grid;grid-template-rows:1fr auto}.story figure div{position:relative;min-height:200px}.story img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 48%}
 @media(max-width:820px){.story figure div{aspect-ratio:2;min-height:0}}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}.trio figure{display:grid;grid-template-rows:auto 4.6em}
@@ -112,11 +112,12 @@ footer p{font-size:15px}
 <div class="two gap"><div class="stack"><h3>From one sentence to a sorted row</h3>
 <p>I type what I want: <strong>“Smallest to biggest, left to right.”</strong></p>
 <p>A vision-language model running on my laptop names each object and works out what I’m asking for. It isn’t asked to guess sizes. Those are measured from the overhead camera.</p>
-<p>From there it’s one move at a time, with the ring on an object and the X on its spot in the row. After each move the program takes a new photo to check, and goes back for a second try if the arm missed.</p>
+<p>From there it’s one move at a time, with the ring on an object and the X on its spot in the row.</p>
 <p>The arm’s movements come from ACT, trained on about 480 demonstrations I gave by hand and 30 corrections.</p></div>
 <figure><img src="media/sort-plan.jpg" width="1278" height="956" loading="lazy" alt="Overhead view of a toy tiger, a ball, a battery and a rock, each boxed and named, with lines to three cyan X marks along one row"><figcaption>The plan, drawn on the overhead camera’s view. The battery is already in the right place, so it stays.</figcaption></figure></div>
-<div class="two top2 gap"><figure><video data-v="sort-outside" width="1280" height="720"></video><figcaption>Three objects moved, all on the first try. 2× speed.</figcaption></figure>
-<figure><video data-v="sort-robot" width="1280" height="720"></video><figcaption>The same run from the robot’s two cameras, overhead and wrist. Each object landed within about 3&nbsp;cm of its X. 2× speed.</figcaption></figure></div>
+<div class="two top2 gap take"><figure><video data-v="sort-outside" width="1280" height="720"></video><figcaption>One take, no cuts, real speed.</figcaption></figure>
+<div class="stack"><h3>It checks its own work</h3><p>This is one long job, not three separate clips. After every move it measures where the object landed before it starts the next one.</p><p>All three moves worked on the first try, each within about 3&nbsp;cm of its X. From typed sentence to sorted row took under three minutes.</p>
+<figure><video data-v="sort-robot" width="1280" height="720"></video><figcaption>The same run from the robot’s overhead and wrist cameras, at 2× speed.</figcaption></figure></div></div>
 <div class="stack gap"><h3>Ring results</h3><p><strong>Data uploading soon.</strong></p></div>
 <div class="two gap"><figure class="vid"><video data-v="medicine" width="720" height="1280" style="max-height:620px;object-fit:cover;object-position:50% 60%"></video></figure><div class="stack"><h3>On its own, with something new</h3><p>Nobody is steering here. The ring is on the white pill bottle, and the model picks it up and drops it in the bowl.</p><p>I had never trained it on a bottle. The demonstrations were balls and a plastic bag.</p></div></div></article>
 
